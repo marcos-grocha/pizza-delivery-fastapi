@@ -30,38 +30,40 @@ def autenticar_usuario(email, senha, session):
 async def autenticar():
     return {"mensagem": "Você acessou a rota de autenticação", "autenticação": False}
 
-@auth_router.post("/criar_conta")
-async def criar_conta(usuario_schema: UsuarioSchema, session: Session = Depends(pegar_sessao)):
-    usuario = session.query(Usuario).filter(Usuario.email==usuario_schema.email).first()
+# Rota "/criar_conta" está em migração para arquitetura hexagonal, servindo apenas como consulta agora
+# @auth_router.post("/criar_conta")
+# async def criar_conta(usuario_schema: UsuarioSchema, session: Session = Depends(pegar_sessao)):
+#     usuario = session.query(Usuario).filter(Usuario.email==usuario_schema.email).first()
 
-    if usuario:
-        raise HTTPException(status_code=400, detail="Usuário já existe")
-    else:
-        novo_usuario = Usuario(
-            nome=usuario_schema.nome,
-            email=usuario_schema.email,
-            senha=usuario_schema.senha,
-            ativo=usuario_schema.ativo,
-            admin=usuario_schema.admin
-            )
-        session.add(novo_usuario)
-        session.commit()
-        return {"mensagem": f"Usuário criado com sucesso! {usuario_schema.email}"}
+#     if usuario:
+#         raise HTTPException(status_code=400, detail="Usuário já existe")
+#     else:
+#         novo_usuario = Usuario(
+#             nome=usuario_schema.nome,
+#             email=usuario_schema.email,
+#             senha=usuario_schema.senha,
+#             ativo=usuario_schema.ativo,
+#             admin=usuario_schema.admin
+#             )
+#         session.add(novo_usuario)
+#         session.commit()
+#         return {"mensagem": f"Usuário criado com sucesso! {usuario_schema.email}"}
     
-@auth_router.post("/login")
-async def login(login_schema: LoginSchema, session: Session = Depends(pegar_sessao)):
-    usuario = autenticar_usuario(login_schema.email, login_schema.senha, session)
+# Rota "/login" está em migração para arquitetura hexagonal, servindo apenas como consulta agora
+# @auth_router.post("/login")
+# async def login(login_schema: LoginSchema, session: Session = Depends(pegar_sessao)):
+#     usuario = autenticar_usuario(login_schema.email, login_schema.senha, session)
 
-    if not usuario:
-        raise HTTPException(status_code=400, detail="Usuário não encontrado ou credenciais inválidas")
-    else:
-        access_token = criar_token(usuario.id)
-        refresh_token = criar_token(usuario.id)
-        return {
-            "access_token": access_token,
-            "refresh_token": refresh_token,
-            "token_type": "Bearer"
-        }
+#     if not usuario:
+#         raise HTTPException(status_code=400, detail="Usuário não encontrado ou credenciais inválidas")
+#     else:
+#         access_token = criar_token(usuario.id)
+#         refresh_token = criar_token(usuario.id)
+#         return {
+#             "access_token": access_token,
+#             "refresh_token": refresh_token,
+#             "token_type": "Bearer"
+#         }
     
 @auth_router.post("/login-oauth")
 async def login(login_oauth: OAuth2PasswordRequestForm = Depends(), session: Session = Depends(pegar_sessao)):

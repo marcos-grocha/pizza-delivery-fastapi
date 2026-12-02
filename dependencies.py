@@ -1,3 +1,4 @@
+# está em migração para arquitetura hexagonal, servindo apenas como consulta
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from jose import jwt, JWSError

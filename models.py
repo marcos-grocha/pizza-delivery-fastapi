@@ -8,22 +8,23 @@ db = create_engine("sqlite:///banco.db")
 Base = declarative_base()
 
 # --- Cria as classes/tabelas do banco ---
-class Usuario(Base):
-    __tablename__ = "usuarios"
+# Tabela "Usuario" está em migração para arquitetura hexagonal, servindo apenas como consulta agora
+# class Usuario(Base):
+#     __tablename__ = "usuarios"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    nome = Column("nome", String) # Definindo de maneira explícita
-    email = Column(String, nullable=False)
-    senha = Column(String)
-    ativo = Column(Boolean)
-    admin = Column(Boolean, default=False)
+#     id = Column(Integer, primary_key=True, autoincrement=True)
+#     nome = Column("nome", String) # Definindo de maneira explícita
+#     email = Column(String, nullable=False)
+#     senha = Column(String)
+#     ativo = Column(Boolean)
+#     admin = Column(Boolean, default=False)
 
-    def __init__(self, nome, email, senha, ativo=True, admin=False):
-        self.nome = nome
-        self.email = email
-        self.senha = senha
-        self.ativo = ativo
-        self.admin = admin
+#     def __init__(self, nome, email, senha, ativo=True, admin=False):
+#         self.nome = nome
+#         self.email = email
+#         self.senha = senha
+#         self.ativo = ativo
+#         self.admin = admin
 
 class Pedido(Base):
     __tablename__ = "pedidos"
